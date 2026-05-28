@@ -1,0 +1,51 @@
+﻿@page "/todo-list"
+@rendermode InteractiveServer
+
+<h3>To-Do List Application</h3>
+
+<label>Enter Task:</label>
+<br />
+
+<input type="text" @bind="taskInput" @bind:event="oninput" />
+
+<button @onclick="AddTask">Add Task</button>
+<button @onclick="ClearAllTasks">Clear All</button>
+
+<br />
+<br />
+
+<h4>Tasks:</h4>
+
+@if (tasks.Count == 0)
+{
+    <p>No tasks added yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var task in tasks)
+        {
+            <li>@task</li>
+        }
+    </ul>
+}
+
+@code {
+    private string taskInput = "";
+
+    private List<string> tasks = new List<string>();
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(taskInput))
+        {
+            tasks.Add(taskInput);
+            taskInput = "";
+        }
+    }
+
+    private void ClearAllTasks()
+    {
+        tasks.Clear();
+    }
+}
